@@ -1,0 +1,11 @@
+services:
+  irr-manager:
+    build: .
+    container_name: irr-manager
+    ports:
+      - "${IRR_PORT:-8081}:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./data/irr_manager.db
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
